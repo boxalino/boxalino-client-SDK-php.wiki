@@ -4,7 +4,7 @@ With the use of the library you can:
 1. create data indexes for a given account
 2. integrate Boxalino recommendation features
 
-### Data Integration
+## Data Integration
 With the use of Boxalino, there are the following data indexes available:
 1. production
 2. development
@@ -20,16 +20,24 @@ This is decided based on the **isDev** flag set for the exporter:
 * the production data index has priority over the development data index. This means that the exporter must be configured at different times if both indexes are active on the account.
 
 
-### Integration Samples
-Review the QA library
-https://github.com/boxalino/boxalino-client-QA-php
-
-### Boxalino Accounts 
-As a practice, upoin request, a Boxalino client can have up to 2 accounts - one for **production** and one for **development**. 
+## Boxalino Accounts 
+Upon request, a Boxalino client can have up to 2 accounts - one for **production** and one for **development**. 
 
 Each account can be used on 2 different environments, as follows:
 * live & staging (mirror of the live) - the production account
 * development & local (for developers) - the development account.
 
-The difference between each is the data index (in your configurations - dev:false or dev:true)
-the Boxalino account has optimization & integration configurations (WPOs, facets, etc). which are configurable by the client in Intelligence Admin. this is why staging & live use one account - to test same optimization logic&configurations.
+A Boxalino account has optimization & integration configurations (WPOs, facets, narratives, etc). These are configurable by the client in [Intelligence Admin](https://intelligence.bx-cloud.com/). 
+
+### Integration Recommandations
+The stage&production are using the production account. The difference between each is the data index (in your configurations - isDev:false or isDev:true):
+- stage: isDev = true
+- production: isDev = false
+
+This requires that both stage server and production have same data structure (product attributes).
+
+The development account (when provided) are used for testing purposes. Once a feature has been tested, it can be deployed (copied) to the production account. Please check with your Boxalino contact when this needs to be achieved.
+
+## Integration Samples
+Review the QA library
+https://github.com/boxalino/boxalino-client-QA-php
